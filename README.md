@@ -9,10 +9,10 @@ Built using the official [Camunda HTTP JSON Connector](https://docs.camunda.io/d
 
 | Property             | Value                                                             |
 |----------------------|-------------------------------------------------------------------|
-| **Name**             | Perplexity Connector                                              |                           |
+| **Name**             | Perplexity Connector                                              |                           
 | **Version**          | `1.0.0`                                                           |
 | **Connector Type**   | `io.camunda:http-json:1`                                          |
-| **Supported Elements** | `Service Task`, `Start Event`, `Intermediate Catch Event`     |
+| **Supported Elements** | `Service Task`                                                  |
 | **Category**         | Connectors                                                        |
 
 ---
