@@ -61,7 +61,7 @@ It submits a prompt and model, then retrieves the AI's response from the `choice
 ### Expression used:
 
 ```feel
-= response.body.choices[0].message.content`
+= response.body.choices[0].message.content
 ```
 You can modify this expression to extract other fields like citations, search_results, etc.
 ________________________________________
