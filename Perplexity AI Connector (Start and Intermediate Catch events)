@@ -1,0 +1,59 @@
+{
+  "$schema": "https://unpkg.com/@camunda/zeebe-element-templates-json-schema/resources/schema.json",
+  "name": "Perplexity AI Connector (Start and Intermediate Catch events)",
+  "id": "new-element-template",
+  "version": 1,
+  "description": "Configure Perplexity input values for use in events",
+  "category": {
+    "id": "connectors",
+    "name": "Connectors"
+  },
+  "appliesTo": [
+    "bpmn:StartEvent",
+    "bpmn:IntermediateCatchEvent"
+  ],
+  "groups": [
+    {
+      "id": "input",
+      "label": "Payload"
+    }
+  ],
+  "properties": [
+    {
+      "label": "API Key",
+      "group": "input",
+      "type": "String",
+      "binding": {
+        "type": "zeebe:input",
+        "name": "apiKey"
+      },
+      "constraints": {
+        "notEmpty": true
+      }
+    },
+    {
+      "label": "Prompt",
+      "group": "input",
+      "type": "String",
+      "binding": {
+        "type": "zeebe:input",
+        "name": "prompt"
+      },
+      "constraints": {
+        "notEmpty": true
+      }
+    },
+    {
+      "label": "Model",
+      "group": "input",
+      "type": "String",
+      "binding": {
+        "type": "zeebe:input",
+        "name": "model"
+      }
+    }
+  ],
+  "icon": {
+    "contents": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyCAYAAAAeP4ixAAAACXBIWXMAAAsTAAALEwEAmpwYAAAB3ElEQVR4nO2ZP0oDQRSHv1gYO0U7IV5ARU8giuAJLMRL2KW2VSsvoUY8gwiCtYKWNoqW/mvUQkcWZmFYsps3M5udIc4PhmRn3/zefAnsm5dAUlLSv5aKfIg1ciCxSQ0LpEV9aocEOQLGB8Tc61GlKeCixn1ZL8hizoFJD69Z4NoinxLEWS/I426BjoPXPPDgkE8sW+NsPAFLFl6rwKvl00gNG+RSv74AKwKvLeBLz/diAmkDJ/r9l95omdcO8KPnDoGxmEDyR/G+vv4FuoWY7P6ecX9X3zdjogDJ1dUbzeYPjJheyTfmm69SvsabwGefo8UHsDGEfNYLVMOjqATiatSvRlTVGmke1SSIWSNOhbWmzvy1GFXViKpaEw1IS1gjympNFCBt4FjPfwPbgjX9vrmgIHkf4VIjzFpzBkyEBLnV14/AoqVXpnXg3ehrgoHk12W9iCT5UoVv4yAuXi6+KoEUVKzUg4w7Roykr1cDfIOAFPtxSV+vmgKRxtmetXzzlcrHuKwft+3rg4K4nrWiAWl5nrWiAemVfNK2fX1wEN+zVjQgz8Cyg9ca8BYLyB0w5+G1YNSbYCBXwAz+yn6Rv6lxX9YLJH/OSDUdEqRpKVeQWIdYIwOSlJQ0YvoDszWew/+iS0cAAAAASUVORK5CYII="
+  }
+}
