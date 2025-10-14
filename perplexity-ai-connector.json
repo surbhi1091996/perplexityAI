@@ -1,0 +1,127 @@
+{
+  "$schema": "https://unpkg.com/@camunda/zeebe-element-templates-json-schema/resources/schema.json",
+  "name": "Perplexity Connector",
+  "id": "d4437635-95f9-4634-a1ad-bae868128de4",
+  "version": 1751979788793,
+  "description": "Calls Perplexity AI using HTTP JSON connector",
+  "documentation": "Use this connector on a Service Task, Start Event, or Intermediate Catch Event.",
+  "category": {
+    "id": "connectors",
+    "name": "Connectors"
+  },
+  "appliesTo": [
+    "bpmn:ServiceTask",
+    "bpmn:StartEvent",
+    "bpmn:IntermediateCatchEvent"
+  ],
+  "groups": [
+    {
+      "id": "input",
+      "label": "Payload"
+    },
+    {
+      "id": "output",
+      "label": "Response mapping"
+    },
+    {
+      "id": "errors",
+      "label": "Error handling"
+    }
+  ],
+  "properties": [
+    {
+      "label": "API Key",
+      "group": "input",
+      "type": "String",
+      "binding": {
+        "type": "zeebe:input",
+        "name": "apiKey"
+      },
+      "constraints": {
+        "notEmpty": true
+      }
+    },
+    {
+      "label": "Prompt",
+      "group": "input",
+      "type": "String",
+      "binding": {
+        "type": "zeebe:input",
+        "name": "prompt"
+      },
+      "constraints": {
+        "notEmpty": true
+      }
+    },
+    {
+      "label": "Model",
+      "group": "input",
+      "type": "String",
+      "binding": {
+        "type": "zeebe:input",
+        "name": "model"
+      }
+    },
+    {
+      "label": "Result Expression",
+      "group": "output",
+      "type": "Text",
+      "feel": "required",
+      "binding": {
+        "type": "zeebe:taskHeader",
+        "key": "resultExpression"
+      },
+      "value": "= { result: response.body.choices[1].message.content }"
+    },
+    {
+      "type": "Hidden",
+      "value": "io.camunda:http-json:1",
+      "binding": {
+        "type": "zeebe:taskDefinition",
+        "property": "type"
+      }
+    },
+    {
+      "type": "Hidden",
+      "value": "POST",
+      "binding": {
+        "type": "zeebe:input",
+        "name": "method"
+      }
+    },
+    {
+      "type": "Hidden",
+      "value": "https://api.perplexity.ai/chat/completions",
+      "binding": {
+        "type": "zeebe:input",
+        "name": "url"
+      }
+    },
+    {
+      "type": "Hidden",
+      "value": "application/json",
+      "binding": {
+        "type": "zeebe:input",
+        "name": "headers.ContentType"
+      }
+    },
+    {
+      "type": "Hidden",
+      "binding": {
+        "type": "zeebe:input",
+        "name": "headers.Authorization"
+      },
+      "value": "= \"Bearer \" + apiKey"
+    },
+    {
+      "label": "Request Body",
+      "type": "Text",
+      "feel": "required",
+      "value": "={\"model\": model, \"messages\": [{\"role\": \"user\", \"content\": prompt}]}",
+      "binding": {
+        "type": "zeebe:input",
+        "name": "body"
+      }
+    }
+  ]
+}
