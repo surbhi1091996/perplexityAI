@@ -67,12 +67,12 @@ You can modify this expression to extract other fields like citations, search_re
 ________________________________________
 ## How to Use
 1.	Import the element template (.json) into your Camunda Modeler.
-2.	Drag a Service Task, Message Start Event, or Intermediate Catch Event into your BPMN diagram.
+2.	Drag a Service Task or Intermediate Catch Event into your BPMN diagram.
 3.	Apply the “Perplexity Connector” template to the element.
 4.	Configure the following fields:
 o	API Key
 o	Prompt
-o	(Optional) Model
+o Model
 ________________________________________
 🧠 Example Prompt
 What is the difference between a black hole and a neutron star?
