@@ -2,7 +2,7 @@
   "$schema": "https://unpkg.com/@camunda/zeebe-element-templates-json-schema/resources/schema.json",
   "name": "Perplexity Connector",
   "id": "d4437635-95f9-4634-a1ad-bae868128de4",
-  "version": 1.0.0,
+  "version": 1.0,
   "description": "Calls Perplexity AI using HTTP JSON connector",
   "documentation": "Use this connector on a Service Task, Start Event, or Intermediate Catch Event.",
   "category": {
