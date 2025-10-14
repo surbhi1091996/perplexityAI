@@ -1,5 +1,3 @@
-Here's your cleaned-up and properly formatted README.md with correct Markdown syntax, consistent headers, spacing, code blocks, and improved readability — suitable for publishing to the Camunda Marketplace:
-________________________________________
 # 🤖 Perplexity AI Connector for Camunda
 
 Call [Perplexity AI](https://www.perplexity.ai/) directly from your **Camunda 8** processes using this connector.  
